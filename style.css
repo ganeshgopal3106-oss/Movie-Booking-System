@@ -1,0 +1,413 @@
+/* static/css/style.css */
+
+/* GLOBAL DARK THEME */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #0b0b0e; /* Deep Black/Blue */
+    color: #ffffff;
+    overflow-x: hidden; /* Stop horizontal scroll */
+}
+
+/* THE CONSTELLATION CANVAS (Background Layer) */
+#constellation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Puts it BEHIND everything */
+    background: radial-gradient(circle at center, #1a1a24 0%, #000000 100%);
+}
+
+/* CENTERED CONTAINERS (Your Cards) */
+.container {
+    background-color: rgba(30, 30, 40, 0.7); /* See-through glass effect */
+    backdrop-filter: blur(10px); /* Blurs the stars behind the card */
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Subtle white border */
+    margin: 50px auto; /* Centers it */
+    max-width: 500px;
+    position: relative;
+    z-index: 10; /* Puts card IN FRONT of stars */
+}
+
+/* WIDER DASHBOARD */
+.dashboard-container {
+    max-width: 1200px;
+}
+
+/* LINKS & TEXT */
+h1, h2, h3 { color: #fff; font-weight: 700; margin-bottom: 20px; }
+a { color: #6c5ce7; text-decoration: none; transition: 0.3s; }
+a:hover { color: #a29bfe; }
+
+/* FORMS */
+label { color: #a0a0b0; margin-bottom: 8px; display: block; }
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid #444;
+    color: white;
+    border-radius: 6px;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: #6c5ce7;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* BUTTONS */
+.btn, button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.btn:hover, button:hover { transform: scale(1.02); }
+
+/* MOVIE GRID (Dashboard) */
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 25px;
+}
+.movie-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.3s;
+}
+.movie-card:hover { transform: translateY(-5px); border: 1px solid #6c5ce7; }
+.movie-card img { width: 100%; height: 300px; object-fit: cover; }
+.movie-info { padding: 15px; }
+
+.info {
+    background: #e9ecef; /* Keep the light background */
+    color: #333333;      /* FORCE text to be Dark Gray so it is visible */
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.1); 
+}
+
+/* Ensure bold text (like "Total Amount") is also dark */
+.info strong, .info span {
+    color: #000000;
+}
+
+/* --- STRONG FIX FOR BOOKING HISTORY TABLE --- */
+
+/* 1. Reset everything to be transparent first */
+table, thead, tbody, tr, th, td {
+    border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* 2. Style the Main Table Container */
+table {
+    width: 100%;
+    border-collapse: separate; /* Needed for rounded corners */
+    border-spacing: 0;
+    margin-top: 20px;
+    background-color: rgba(20, 20, 30, 0.9) !important; /* FORCE Dark Background */
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    color: white !important; /* FORCE all text to be white */
+}
+
+/* 3. Style the Header (Purple background) */
+th {
+    background-color: #6c5ce7 !important; /* Jomor Purple */
+    color: #ffffff !important;
+    padding: 18px;
+    text-align: left;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: none !important;
+}
+
+/* 4. Style the Rows and Cells */
+td {
+    background-color: transparent !important; /* Ensure no white box appears */
+    padding: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+    color: #d1d1e0 !important; /* Readable Off-White Text */
+    font-size: 0.95rem;
+}
+
+/* 5. Zebra Striping (Makes it easier to read) */
+tbody tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.03) !important; /* Very subtle lighter row */
+}
+
+/* 6. Hover Effect */
+tbody tr:hover td {
+    background-color: rgba(108, 92, 231, 0.2) !important; /* Glow purple on hover */
+    color: #ffffff !important;
+    cursor: default;
+}
+
+/* 7. Make the Booking ID stand out */
+td:first-child {
+    font-weight: bold;
+    color: #a29bfe !important; /* Light Purple */
+}
+
+/* --- FIX FOR WHITE BOXES (Booking, Login, Payment) --- */
+
+.container {
+    /* 1. Force the background to be Dark & See-Through */
+    background-color: rgba(20, 20, 30, 0.85) !important; 
+    
+    /* 2. Blur the stars behind it */
+    backdrop-filter: blur(12px) !important;
+    
+    /* 3. Force all main text inside to be White */
+    color: #ffffff !important;
+    
+    /* 4. Add a nice glow border */
+    border: 1px solid rgba(108, 92, 231, 0.3) !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Ensure Paragraphs and Headers are visible */
+.container p, .container h1, .container h2, .container h3 {
+    color: #ffffff !important;
+}
+
+/* Fix for the Genre/Description text specifically */
+.container strong {
+    color: #a29bfe !important; /* Make "Genre:" text purple */
+}
+
+/* --- FIX FOR HIDDEN FORM ICONS --- */
+
+/* 1. Turn the Calendar (Date) and Clock (Time) icons White */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(1); /* Inverts black to white */
+    cursor: pointer;
+}
+
+/* 2. Turn the Number Arrows (Spinner) White */
+input[type="number"]::-webkit-inner-spin-button, 
+input[type="number"]::-webkit-outer-spin-button { 
+    filter: invert(1); /* Inverts black to white */
+    opacity: 1;
+}
+
+/* --- FIX FOR UNWANTED BOXES (Home & Ticket Pages) --- */
+.transparent-box {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    padding: 0 !important; /* Removes extra spacing if needed */
+}
+
+/* --- HOME PAGE HERO SECTION --- */
+.hero-section {
+    text-align: center;
+    padding-top: 80px;
+    animation: fadeIn 1.5s ease-out;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    /* Gradient Text Effect */
+    background: linear-gradient(to right, #ffffff, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #b2bec3;
+    margin-bottom: 40px;
+}
+
+.btn-large {
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    width: auto;
+    display: inline-block;
+    box-shadow: 0 0 20px rgba(108, 92, 231, 0.5); /* Glow effect */
+}
+
+/* --- FIX FOR WIDE HOME PAGE --- */
+.wide-container {
+    max-width: 1400px !important; /* Allow it to span across the screen */
+    width: 90% !important;        /* Use 90% of available screen width */
+    padding: 0 50px;              /* Add some breathing room on sides */
+}
+
+/* Make the title huge and wide */
+.hero-title {
+    font-size: 5rem; /* Bigger text */
+    line-height: 1.1;
+    margin-bottom: 30px;
+    max-width: 1000px; /* Stop it from getting TOO wide on giant screens */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- FIX FOR PAYMENT INFO BOX (DARK MODE AESTHETIC) --- */
+.info {
+    /* 1. Make the background Dark & See-through instead of White */
+    background-color: rgba(0, 0, 0, 0.3) !important; 
+    
+    /* 2. Add a subtle border to make it look like a "screen" */
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    
+    /* 3. Force the text inside to be Light again */
+    color: #ffffff !important; 
+    
+    /* 4. Optional: Add a small inner glow */
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Fix specific text inside the box */
+.info p, .info div {
+    color: #e0e0e0 !important; /* Off-white for general text */
+}
+
+/* Make the labels (like "Movie:", "Booking ID:") stand out */
+.info strong {
+    color: #a29bfe !important; /* Light Purple accent */
+}
+
+/* Keep the Price Green (if you used a specific style for it) */
+.info span[style*="green"] {
+    color: #2ecc71 !important; /* Bright Neon Green */
+    text-shadow: 0 0 10px rgba(46, 204, 113, 0.3); /* Glowing effect */
+}
+
+/* --- FIX FOR DIGITAL TICKET (DARK AESTHETIC) --- */
+
+/* 1. Turn the Main Ticket Card Dark */
+.ticket {
+    background: rgba(20, 20, 30, 0.9) !important; /* Dark Glass */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(108, 92, 231, 0.3); /* Subtle purple border */
+    color: white !important;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 2. Fix the Right Side (QR Section) */
+.ticket-right {
+    background: rgba(255, 255, 255, 0.05) !important; /* Slightly distinct dark shade */
+    border-left: none; /* Clean up borders */
+}
+
+/* 3. Fix the "Tear Line" (The dashed line in the middle) */
+.ticket-left {
+    border-right: 2px dashed rgba(255, 255, 255, 0.2) !important;
+}
+
+/* 4. Fix Text Colors */
+.movie-header { color: #ffffff !important; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+.cinema-name { color: #a29bfe !important; } /* Purple accent */
+.info-label { color: #b2bec3 !important; } /* Light gray labels */
+.info-val { color: #ffffff !important; }
+
+/* 5. IMPORTANT: Fix the Semi-Circle "Holes" */
+/* These need to be the same color as your body background (#0b0b0e) to look transparent */
+.ticket-left::after, .ticket-left::before {
+    background-color: #0b0b0e !important; 
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.5); /* Adds depth to the holes */
+}
+
+/* 6. Fix the QR Code Visibility */
+/* QR codes need a white background to be scannable */
+.qr-placeholder {
+    background-color: white; 
+    padding: 5px; /* Creates a white border around the QR */
+    border-radius: 4px;
+}
+
+/* --- FIX FOR DIGITAL TICKET (STARRY SKY AESTHETIC) --- */
+
+/* 1. The Main Ticket Body - Now with Stars! */
+.ticket {
+    /* Create a dark gradient background */
+    background: linear-gradient(to bottom right, #1a1a2e, #0f0f13, #252535);
+    /* Add a subtle star pattern overlay */
+    background-image: 
+        radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 5px),
+        radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+        radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
+    background-size: 550px 550px, 350px 350px, 250px 250px;
+    background-position: 0 0, 40px 60px, 130px 270px;
+    
+    border: 1px solid rgba(108, 92, 231, 0.5); /* Brighter purple border */
+    color: white !important;
+    box-shadow: 0 0 35px rgba(108, 92, 231, 0.4) !important; /* glowing purple shadow */
+}
+
+/* 2. The Right Side (QR Section) - Slightly different shade */
+.ticket-right {
+    background: rgba(0, 0, 0, 0.3) !important; /* Semi-transparent dark overlay */
+    backdrop-filter: blur(5px);
+    border-left: 2px dashed rgba(108, 92, 231, 0.4) !important; /* Purple tear line */
+}
+
+/* 3. Remove the old tear line from the left section */
+.ticket-left {
+    border-right: none !important;
+}
+
+/* 4. Typography & Colors */
+.movie-header { 
+    color: #ffffff !important; 
+    text-shadow: 0 0 15px rgba(162, 155, 254, 0.7); /* Glowing text */
+    font-size: 1.8rem;
+}
+.cinema-name { color: #a29bfe !important; font-weight: 600; }
+.info-label { color: #b2bec3 !important; letter-spacing: 1px; }
+.info-val { 
+    color: #ffffff !important; 
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+}
+
+/* 5. The Semi-Circle "Holes" - Match the background */
+.ticket-right::after, .ticket-right::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #0b0b0e !important; /* Matches body background */
+    border-radius: 50%;
+    left: -10px; /* Position on the left edge of the right section */
+}
+.ticket-right::after { top: -10px; }
+.ticket-right::before { bottom: -10px; }
+/* Remove old holes from left side */
+.ticket-left::after, .ticket-left::before { display: none; }
+
+/* 6. QR Code Placeholder */
+.qr-placeholder {
+    background-color: white;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}

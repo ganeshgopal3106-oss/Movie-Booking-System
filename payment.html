@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Payment Gateway</title>
+    <style>
+        body { font-family: sans-serif; padding: 40px; background-color: #f4f7f6; display: flex; justify-content: center; }
+        .container { background: white; padding: 30px; border-radius: 10px; width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h2 { text-align: center; margin-bottom: 20px; }
+        .info { background: #e9ecef; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; }
+        .btn { width: 100%; padding: 12px; background-color: #28a745; color: white; border: none; font-size: 16px; margin-top: 25px; cursor: pointer; border-radius: 5px; }
+        .btn:hover { background-color: #218838; }
+        
+        /* Sections to hide/show */
+        .hidden { display: none; }
+    </style>
+    
+    <script>
+        function togglePayment() {
+            var method = document.getElementById("method").value;
+            var cardSection = document.getElementById("card-section");
+            var upiSection = document.getElementById("upi-section");
+            
+            if (method === "UPI") {
+                cardSection.style.display = "none";
+                upiSection.style.display = "block";
+                document.getElementById("upi_id").required = true;
+                document.getElementById("card_num").required = false;
+            } else {
+                cardSection.style.display = "block";
+                upiSection.style.display = "none";
+                document.getElementById("upi_id").required = false;
+                document.getElementById("card_num").required = true;
+            }
+        }
+    </script>
+</head>
+<body onload="togglePayment()">
+
+    <div class="container">
+        <h2>Secure Checkout</h2>
+        
+        <div class="info">
+            <p><strong>Movie:</strong> {{ movie_title }}</p>
+            <p><strong>Booking ID:</strong> #{{ res_id }}</p>
+            <p><strong>Total Amount:</strong> <span style="color:green; font-size:1.2em; font-weight:bold">₹{{ total_price }}</span></p>
+        </div>
+        
+        <form method="POST">
+            <label>Select Payment Method</label>
+            <select name="payment_method" id="method" onchange="togglePayment()">
+                <option value="Credit Card">Credit Card</option>
+                <option value="Debit Card">Debit Card</option>
+                <option value="UPI">UPI / GPay / PhonePe</option>
+            </select>
+            
+            <div id="card-section">
+                <label>Card Number</label>
+                <input type="text" id="card_num" placeholder="xxxx-xxxx-xxxx-xxxx" maxlength="16">
+                
+                <label>Name on Card</label>
+                <input type="text" placeholder="John Doe">
+                
+                <div style="display:flex; gap:10px;">
+                    <div style="width:50%">
+                        <label>Expiry</label>
+                        <input type="text" placeholder="MM/YY">
+                    </div>
+                    <div style="width:50%">
+                        <label>CVV</label>
+                        <input type="password" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <div id="upi-section" class="hidden">
+                <label>UPI ID</label>
+                <input type="text" id="upi_id" name="upi_id" placeholder="username@okaxis">
+                <p style="font-size:0.8em; color:gray;">Verify on your mobile app after clicking Pay.</p>
+            </div>
+            
+            <button type="submit" class="btn">Pay Now</button>
+        </form>
+    </div>
+<canvas id="constellation"></canvas>
+
+<script>
+    const canvas = document.getElementById('constellation');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+
+    // Resize canvas to fill screen
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    // Mouse tracking
+    const mouse = { x: null, y: null };
+    window.addEventListener('mousemove', (e) => {
+        mouse.x = e.x;
+        mouse.y = e.y;
+    });
+
+    // Create Particles
+    class Particle {
+        constructor() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.vx = (Math.random() - 0.5) * 0.5; // Slow speed
+            this.vy = (Math.random() - 0.5) * 0.5;
+            this.size = Math.random() * 2 + 1;
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            // Bounce off edges
+            if (this.x < 0 || this.x > width) this.vx *= -1;
+            if (this.y < 0 || this.y > height) this.vy *= -1;
+        }
+        draw() {
+            ctx.fillStyle = 'rgba(170, 170, 255, 0.8)';
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    // Initialize stars
+    function init() {
+        particles = [];
+        for (let i = 0; i < 100; i++) { // Number of stars
+            particles.push(new Particle());
+        }
+    }
+    init();
+
+    // Animation Loop
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+        
+        particles.forEach((p, index) => {
+            p.update();
+            p.draw();
+
+            // Draw Lines to Mouse
+            let dx = mouse.x - p.x;
+            let dy = mouse.y - p.y;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+            
+            if (distance < 150) { // Connection distance
+                ctx.strokeStyle = `rgba(108, 92, 231, ${1 - distance/150})`;
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(mouse.x, mouse.y);
+                ctx.stroke();
+            }
+
+            // Draw Lines between close stars
+            for (let j = index; j < particles.length; j++) {
+                let p2 = particles[j];
+                let dxx = p.x - p2.x;
+                let dyy = p.y - p2.y;
+                let dist = Math.sqrt(dxx*dxx + dyy*dyy);
+                if (dist < 100) {
+                    ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 - dist/1000})`; // Very faint lines
+                    ctx.lineWidth = 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(p2.x, p2.y);
+                    ctx.stroke();
+                }
+            }
+        });
+        requestAnimationFrame(animate);
+    }
+    animate();
+</script>
+</body>
+</html>

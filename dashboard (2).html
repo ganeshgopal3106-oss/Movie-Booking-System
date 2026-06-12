@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="text-align:center;">
+        <h2 style="color: #a29bfe;">Admin Control Center</h2>
+        <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 15px;">
+            <a href="/add_movie" class="btn">➕ Add New Movie</a>
+            <a href="/add_show" class="btn" style="background: #e17055;">📅 Manage Show Timings</a>
+	    <a href="/view_bookings" class="btn" style="background: #0984e3;">📊 View Booking Reports</a>
+            <a href="/dashboard" class="btn" style="background: #636e72;">⬅ Back to User Dashboard</a>
+        </div>
+    </div>
+    
+    <canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script> 
+    </body>
+</html>

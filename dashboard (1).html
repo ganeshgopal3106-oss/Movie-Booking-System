@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Movie Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container dashboard-container">
+        <div class="nav-bar">
+            <h2>Welcome, {{ session['user_name'] }}</h2>
+            <div style="display:flex; gap:15px;">
+                <a href="/my_bookings" class="btn" style="width:auto; padding:10px 20px;">My Bookings</a>
+                <a href="/logout" class="btn btn-danger" style="width:auto; padding:10px 20px;">Logout</a>
+            </div>
+        </div>
+
+        <h1>Now Showing</h1>
+
+        {% if session.get('is_admin') %} 
+        <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+            <a href="/add_movie" class="btn" style="background-color: #2ecc71; width: auto;">+ Add New Movie</a>
+            <a href="/admin" class="btn" style="background-color: #6c5ce7; width: auto;">🔧 Go to Admin Panel</a>
+        </div>
+        {% endif %}
+
+        <div class="movie-grid">
+            {% for movie in movies %}
+            <div class="movie-card">
+                
+                {% if 'http' in movie.image_url %}
+                    <img src="{{ movie.image_url }}" 
+                         alt="{{ movie.title }}"
+                         class="movie-poster"
+                         onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=No+Image';">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/' + movie.image_url) }}" 
+                         alt="{{ movie.title }}"
+                         class="movie-poster"
+                         onerror="this.onerror=null;this.src='https://via.placeholder.com/300x450?text=No+Image';">
+                {% endif %}
+                
+                <div class="movie-info">
+                    <h3 class="movie-title">{{ movie.title }}</h3>
+                    
+                    <div style="color: #a29bfe; font-size: 0.8rem; margin-bottom: 8px; font-weight: bold; text-transform: uppercase;">
+                        <span>{{ movie.genre }}</span>
+                        <span style="margin: 0 5px; color: #636e72;">•</span>
+                        <span>{{ movie.duration_min }} mins</span>
+                        <span style="margin: 0 5px; color: #636e72;">•</span>
+                        <span>{{ movie.language }}</span>
+                    </div>
+
+                    <p style="color:#aaa; font-size:0.9em; margin-bottom:15px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ movie.description }}
+                    </p>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto;">
+                        <span class="price-tag">₹{{ movie.price }}</span>
+                        
+                        <div style="display:flex; gap: 8px;">
+                            <a href="/book/{{ movie.movie_id }}" class="btn" style="width:auto; padding:8px 15px; font-size:0.9em;">Book</a>
+
+                            {% if session.get('is_admin') %}
+                                <a href="/delete_movie/{{ movie.movie_id }}" 
+                                   class="btn" 
+                                   style="background-color: #ff7675; padding: 8px 12px; font-size:0.9em; width: auto;"
+                                   onclick="return confirm('⚠️ Are you sure? This will delete the movie and ALL its bookings.')">
+                                   🗑️
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div> </div> {% endfor %}
+        </div> </div>
+
+    <canvas id="constellation"></canvas>
+    
+    <script>
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(170, 170, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < 100; i++) particles.push(new Particle());
+        }
+        init();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                let dx = mouse.x - p.x;
+                let dy = mouse.y - p.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < 150) {
+                    ctx.strokeStyle = `rgba(108, 92, 231, ${1 - distance/150})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

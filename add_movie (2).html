@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Movie</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Movie</h2>
+        <form method="POST">
+            <label>Movie Title</label>
+            <input type="text" name="title" required>
+            
+            <label>Genre (e.g., Action, Sci-Fi)</label>
+            <input type="text" name="genre" required>
+            
+            <div style="display:flex; gap:10px;">
+                <div style="flex:1;">
+                    <label>Duration (mins)</label>
+                    <input type="number" name="duration" placeholder="120" required>
+                </div>
+                <div style="flex:1;">
+                    <label>Language</label>
+                    <input type="text" name="language" placeholder="English" required>
+                </div>
+            </div>
+
+            <label>Release Date</label>
+            <input type="date" name="release_date" required>
+
+            <label>Description</label>
+            <textarea name="description" required></textarea>
+            
+            <label>Image URL</label>
+            <input type="text" name="image_url" required>
+            
+            <label>Base Price (₹)</label>
+            <input type="number" name="price" required>
+            
+            <button type="submit" class="btn">Add Movie</button>
+        </form>
+    </div>
+<canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+</body>
+</body>
+</html>

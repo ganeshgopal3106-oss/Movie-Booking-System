@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome - Movie Booking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav style="position:absolute; top:20px; right:40px; z-index:100;">
+        {% if session.get('user_id') %}
+            <span style="color:white; margin-right:20px; font-weight:600;">Hi, {{ session.get('user_name') }}</span>
+            <a href="/dashboard" class="btn" style="width:auto; padding:8px 20px;">Go to Dashboard</a>
+        {% else %}
+            <a href="/login" style="margin-right:20px; color:white; font-weight:600;">Login</a>
+            <a href="/register" class="btn" style="width:auto; padding:8px 20px;">Sign Up</a>
+        {% endif %}
+    </nav>
+
+    <div class="container transparent-box wide-container" style="margin-top: 15vh;">
+        <div class="hero-section">
+            <h1 class="hero-title">Experience Movies Like Never Before</h1>
+            <p class="hero-subtitle">Book your tickets for the latest blockbusters with MTB in seconds.</p>
+            
+            {% if session.get('user_id') %}
+                <a href="/dashboard" class="btn btn-large">Book Now</a>
+            {% else %}
+                <a href="/login" class="btn btn-large">Book Now</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <canvas id="constellation"></canvas>
+    <script>
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = width;
+            canvas.height = height;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 0.5;
+                this.vy = (Math.random() - 0.5) * 0.5;
+                this.size = Math.random() * 2 + 1;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(170, 170, 255, 0.8)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function init() {
+            particles = [];
+            for (let i = 0; i < 100; i++) particles.push(new Particle());
+        }
+        init();
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach((p, index) => {
+                p.update();
+                p.draw();
+                let dx = mouse.x - p.x;
+                let dy = mouse.y - p.y;
+                let distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < 150) {
+                    ctx.strokeStyle = `rgba(108, 92, 231, ${1 - distance/150})`;
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>

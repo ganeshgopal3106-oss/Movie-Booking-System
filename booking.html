@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Tickets - {{ movie.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Specific Styles for the Show Cards */
+        .show-container::-webkit-scrollbar { width: 8px; }
+        .show-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+        .show-container::-webkit-scrollbar-track { background: transparent; }
+        
+        .show-card:hover .show-details {
+            background: rgba(255, 255, 255, 0.15) !important;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container transparent-box" style="width: 500px; margin-top: 50px;">
+        
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: #ffffff; text-shadow: 0 0 10px rgba(162, 155, 254, 0.5);">{{ movie.title }}</h2>
+            <p style="color: #a29bfe; font-size: 0.9rem;">{{ movie.genre }} | {{ movie.duration_min }} mins | {{ movie.language }}</p>
+        </div>
+
+        {% if error %}
+            <div style="background: rgba(255, 71, 87, 0.2); border: 1px solid #ff4757; color: #ff6b81; padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            
+            <label style="color: #b2bec3; margin-bottom: 10px; display: block;">Select a Show Timing:</label>
+            
+            <div class="show-container" style="display: flex; flex-direction: column; gap: 10px; max-height: 350px; overflow-y: auto; margin-bottom: 25px; padding-right: 5px;">
+                {% if shows %}
+                    {% for show in shows %}
+                    <label class="show-card" style="cursor: pointer; display: block;">
+                        <input type="radio" name="show_id" value="{{ show.show_id }}" required style="display:none;">
+                        
+                        <div class="show-details" style="
+                            background: rgba(255,255,255,0.05); 
+                            padding: 15px; 
+                            border-radius: 12px; 
+                            border: 1px solid rgba(255,255,255,0.1); 
+                            display: flex; 
+                            justify-content: space-between; 
+                            align-items: center;
+                            transition: all 0.3s ease;">
+                            
+                            <div style="text-align: left;">
+                                <div style="color: #a29bfe; font-weight: bold; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                                    {{ show.show_date }}
+                                </div>
+                                <div style="font-size: 1.4rem; font-weight: 800; color: white; margin-top: 2px;">
+                                    {{ show.show_time }}
+                                </div>
+                            </div>
+
+                            <div style="text-align: right; flex-grow: 1; padding-right: 15px;">
+                                <div style="font-size: 1rem; color: #dfe6e9; font-weight: 600;">{{ show.branch_name }}</div>
+                                <div style="color: #636e72; font-size: 0.85rem;">{{ show.theatre_name }}</div>
+                            </div>
+
+                            <div style="text-align: right; border-left: 1px solid rgba(255,255,255,0.1); padding-left: 15px;">
+                                <div style="color: #55efc4; font-weight: bold; font-size: 1.1rem;">₹{{ show.price }}</div>
+                                <div style="font-size: 0.75rem; margin-top: 2px; 
+                                    color: {% if show.available_seats < 10 %}#ff7675{% else %}#fab1a0{% endif %};">
+                                    {{ show.available_seats }} Left
+                                </div>
+                            </div>
+                        </div>
+                    </label>
+                    {% endfor %}
+                {% else %}
+                    <div style="text-align: center; padding: 20px; color: #b2bec3; background: rgba(255,255,255,0.05); border-radius: 10px;">
+                        No shows scheduled for this movie yet.<br>
+                        <small>(Admin needs to add shows)</small>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div style="background: rgba(0,0,0,0.2); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                <label style="margin-bottom: 8px;">Number of Seats:</label>
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <input type="number" name="seats" min="1" max="10" value="1" required 
+                           style="width: 80px; text-align: center; font-size: 1.2rem; font-weight: bold;">
+                    <span style="color: #636e72; font-size: 0.9rem;">(Max 10 per booking)</span>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; margin-top: 25px;">
+                
+                <a href="/dashboard" class="btn" style="
+                    flex: 1; 
+                    background: transparent; 
+                    border: 1px solid rgba(255,255,255,0.3); 
+                    color: #dfe6e9; 
+                    text-align: center;
+                    transition: 0.3s;">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn" style="
+                    flex: 2; 
+                    background: #6c5ce7; 
+                    color: white; 
+                    border: none;">
+                    Proceed to Payment
+                </button>
+                
+            </div>
+        
+        </form>
+    </div>
+
+    <canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script> 
+    <script>
+        // Paste the constellation script here if you haven't moved it to 'js/bg.js'
+        const canvas = document.getElementById('constellation');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+        function resize() { width = window.innerWidth; height = window.innerHeight; canvas.width = width; canvas.height = height; }
+        window.addEventListener('resize', resize); resize();
+        const mouse = { x: null, y: null };
+        window.addEventListener('mousemove', (e) => { mouse.x = e.x; mouse.y = e.y; });
+        class Particle { constructor(){ this.x=Math.random()*width; this.y=Math.random()*height; this.vx=(Math.random()-0.5)*0.5; this.vy=(Math.random()-0.5)*0.5; this.size=Math.random()*2+1; } update(){ this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>width)this.vx*=-1; if(this.y<0||this.y>height)this.vy*=-1; } draw(){ ctx.fillStyle='rgba(170,170,255,0.8)'; ctx.beginPath(); ctx.arc(this.x,this.y,this.size,0,Math.PI*2); ctx.fill(); } }
+        function init(){ particles=[]; for(let i=0;i<100;i++) particles.push(new Particle()); } init();
+        function animate(){ ctx.clearRect(0,0,width,height); particles.forEach(p=>{ p.update(); p.draw(); let dx=mouse.x-p.x; let dy=mouse.y-p.y; let d=Math.sqrt(dx*dx+dy*dy); if(d<150){ ctx.strokeStyle=`rgba(108,92,231,${1-d/150})`; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(mouse.x,mouse.y); ctx.stroke(); } }); requestAnimationFrame(animate); } animate();
+
+        // LOGIC TO HIGHLIGHT SELECTED SHOW
+        const cards = document.querySelectorAll('.show-card input');
+        cards.forEach(card => {
+            card.addEventListener('change', function() {
+                // Reset all
+                document.querySelectorAll('.show-details').forEach(div => {
+                    div.style.background = 'rgba(255,255,255,0.05)';
+                    div.style.borderColor = 'rgba(255,255,255,0.1)';
+                    div.style.boxShadow = 'none';
+                });
+                // Highlight Selected
+                const selectedDiv = this.nextElementSibling;
+                selectedDiv.style.background = 'rgba(108, 92, 231, 0.2)'; // Purple Tint
+                selectedDiv.style.borderColor = '#a29bfe';
+                selectedDiv.style.boxShadow = '0 0 15px rgba(108, 92, 231, 0.3)';
+            });
+        });
+    </script>
+</body>
+</html>

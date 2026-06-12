@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .booking-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+        }
+        .booking-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .poster-thumb {
+            width: 80px; height: 120px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        .status-badge {
+            padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase;
+        }
+        .status-confirmed { background: rgba(85, 239, 196, 0.2); color: #55efc4; border: 1px solid #55efc4; }
+        .status-pending { background: rgba(253, 203, 110, 0.2); color: #fdcb6e; border: 1px solid #fdcb6e; }
+    </style>
+</head>
+<body>
+
+    <nav style="padding: 20px 50px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="color: white; margin: 0;">My Ticket History</h2>
+        <a href="/dashboard" class="btn" style="padding: 10px 20px; width: auto; min-width: 150px; text-align: center;">Back to Dashboard</a>
+    </nav>
+
+    <div class="container wide-container" style="margin-top: 20px; background: transparent !important; box-shadow: none !important;">
+        
+        {% if bookings %}
+            {% for b in bookings %}
+            <div class="booking-card">
+                {% if 'http' in b.image_url %}
+                    <img src="{{ b.image_url }}" 
+                         alt="{{ b.title }}"
+                         class="poster-thumb"
+                         onerror="this.onerror=null;this.src='https://via.placeholder.com/80x120?text=No+Image';">
+                {% else %}
+                    <img src="{{ url_for('static', filename='images/' + b.image_url) }}" 
+                         alt="{{ b.title }}"
+                         class="poster-thumb"
+                         onerror="this.onerror=null;this.src='https://via.placeholder.com/80x120?text=No+Image';">
+                {% endif %}
+
+                
+                <div style="flex-grow: 1;">
+                    <h2 style="margin: 0 0 5px 0; color: white;">{{ b.title }}</h2>
+                    <p style="margin: 0; color: #b2bec3;">{{ b.theatre_name }}</p>
+                    
+                    <div style="margin-top: 10px; display: flex; gap: 20px; color: #dfe6e9; font-size: 0.9rem;">
+                        <span>📅 {{ b.show_date }}</span>
+                        <span>⏰ {{ b.show_time }}</span>
+                        <span>💺 {{ b.seat_count }} Seats</span>
+                    </div>
+                </div>
+
+                <div style="text-align: right;">
+                    {% if b.status == 'Confirmed' %}
+                        <div class="status-badge status-confirmed">Confirmed</div>
+                        <div style="margin-top: 5px; font-size: 1.2rem; font-weight: bold; color: white;">₹{{ b.amount }}</div>
+                    {% else %}
+                        <div class="status-badge status-pending">Pending</div>
+                        <a href="#" style="color: #ff7675; font-size: 0.8rem; text-decoration: none;">Complete Payment</a>
+                    {% endif %}
+                    
+                    <div style="margin-top: 15px; color: #636e72; font-size: 0.8rem;">ID: #{{ b.res_id }}</div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div style="text-align: center; margin-top: 100px;">
+                <h3 style="color: #636e72;">No bookings found yet.</h3>
+                <a href="/dashboard" class="btn">Book a Movie</a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+    </body>
+</html>

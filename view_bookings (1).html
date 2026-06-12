@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - All Bookings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Custom Table Styles for Admin Report */
+        .report-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(0,0,0,0.5); }
+        .report-table th { background: #6c5ce7; padding: 12px; color: white; text-align: left; }
+        .report-table td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #ddd; }
+        .badge { padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; }
+        .confirmed { background: #00b894; color: black; }
+        .pending { background: #fdcb6e; color: black; }
+        .delete-btn { background: #ff7675; color: white; padding: 5px 10px; text-decoration: none; border-radius: 4px; font-size: 0.8rem; }
+        .delete-btn:hover { background: #d63031; }
+    </style>
+</head>
+<body>
+    <div class="container wide-container" style="background: rgba(20,20,30,0.95) !important;">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h2>📊 Booking Report</h2>
+            <div style="text-align: right;">
+                <span style="color: #b2bec3;">Total Revenue:</span>
+                <h3 style="color: #55efc4; margin: 0;">₹{{ revenue }}</h3>
+            </div>
+        </div>
+
+        <table class="report-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer</th>
+                    <th>Movie</th>
+                    <th>Show Time</th>
+                    <th>Seats</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for b in bookings %}
+                <tr>
+                    <td>#{{ b.res_id }}</td>
+                    <td>
+                        <strong style="color: white;">{{ b.cust_name }}</strong><br>
+                        <small style="color: #aaa;">{{ b.email }}</small>
+                    </td>
+                    <td>{{ b.title }}</td>
+                    <td>
+                        {{ b.show_date }}<br>
+                        <small>{{ b.show_time }}</small>
+                    </td>
+                    <td style="font-weight: bold; color: #a29bfe;">{{ b.seat_count }}</td>
+                    <td>
+                        {% if b.amount %}₹{{ b.amount }} <br> <small>{{ b.payment_method }}</small>
+                        {% else %}-{% endif %}
+                    </td>
+                    <td>
+                        {% if b.res_status == 'Confirmed' %}
+                            <span class="badge confirmed">Confirmed</span>
+                        {% else %}
+                            <span class="badge pending">Pending</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="/delete_booking/{{ b.res_id }}" class="delete-btn" onclick="return confirm('Are you sure? This will restore seats.')">Delete</a>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8" style="text-align: center; padding: 20px;">No bookings found yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div style="margin-top: 30px; text-align: center;">
+            <a href="/admin" class="btn">Back to Admin Panel</a>
+        </div>
+    </div>
+<canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+</body>
+</body>
+</html>

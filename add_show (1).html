@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Show Timing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Schedule a Show</h2>
+        <form method="POST">
+            
+            <label>Select Movie</label>
+            <select name="movie_id" required>
+                {% for movie in movies %}
+                <option value="{{ movie.movie_id }}">{{ movie.title }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Select Theatre</label>
+            <select name="theatre_id" required>
+                {% for theatre in theatres %}
+                <option value="{{ theatre.theatre_id }}">{{ theatre.theatre_name }} ({{ theatre.location }})</option>
+                {% endfor %}
+            </select>
+
+            <label>Date</label>
+            <input type="date" name="show_date" required>
+
+            <label>Time</label>
+            <input type="time" name="show_time" required>
+
+            <label>Ticket Price (₹)</label>
+            <input type="number" name="price" placeholder="450" required>
+
+            <button type="submit" class="btn" style="background: #e17055;">Create Show</button>
+        </form>
+        <br>
+        <a href="/admin" style="color: #ccc;">Back to Admin</a>
+    </div>
+<canvas id="constellation"></canvas>
+    <script src="{{ url_for('static', filename='js/bg.js') }}"></script>
+</body>
+</body>
+</html>
